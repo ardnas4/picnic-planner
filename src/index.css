@@ -12,7 +12,7 @@
   --color-surface: #fffdf9;
   --color-text: #33231d;
   --color-muted: #81756d;
-  --color-accent: #da4433;
+  --color-accent: #be1b09;
   --color-accent-soft: #ffd1c8;
   --color-track: #f3e7d5;
   --shadow-button: 0 3px 6px rgba(80, 38, 22, 0.18);
@@ -39,6 +39,25 @@ button {
   font: inherit;
 }
 
-h2 {
+h2,
+h1 {
   font-family: "Fraunces", Georgia, serif;
+}
+
+body {
+  font-family: "DM Sans", system-ui, sans-serif;
+  --color-text: #33231d;
+}
+
+.gingham {
+  background-color: var(--color-accent);
+  background-image:
+    linear-gradient(to top, #ffffff9f 50%, transparent 50%),
+    linear-gradient(to left, #ffffff9f 50%, transparent 50%);
+  background-size: 28px 28px;
+}
+
+.button-icon-size {
+  width: 1em;
+  height: 1em;
 }

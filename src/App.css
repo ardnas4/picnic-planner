@@ -1,9 +1,29 @@
-.gingham {
-  background-color: #ef8175;
-  background-image:
-    linear-gradient(to top, #ffffff6b 50%, transparent 50%),
-    linear-gradient(to left, #ffffff6b 50%, transparent 50%);
-  background-size: 28px 28px;
+.app {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+}
+
+.page-content {
+  margin: 3rem;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.basket-icon {
+  display: grid;
+  width: 4.5rem;
+  height: 4.5rem;
+  flex: 0 0 4.5rem;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 2.25rem;
+  line-height: 1;
+  box-shadow: var(--shadow-button);
 }
 
 .gingham-container {
@@ -11,9 +31,10 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  margin: 2rem;
-  padding: 2rem;
+  margin: 2rem 0 0;
+  padding: 4rem;
   border-radius: 40px;
+  box-shadow: var(--shadow-button);
 }
 
 .plan-picnic-container {
@@ -31,6 +52,10 @@
 }
 
 #plan-picnic-button {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
   background-color: var(--color-accent);
   border: none;
   border-radius: 50px;
@@ -41,6 +66,33 @@
   margin-top: 0.5rem;
 }
 
+#plan-picnic-button:hover {
+  filter: brightness(0.85);
+}
+
+.no-picnics-message {
+  text-align: center;
+  margin: 2rem 0;
+}
+
 h2 {
   margin: 0 1rem;
+}
+
+h1 {
+  margin: 0;
+}
+
+footer {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding: 1rem;
+  background-color: var(--color-accent);
+  color: var(--color-surface);
+}
+
+footer a {
+  color: inherit;
 }
