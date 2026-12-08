@@ -1,4 +1,4 @@
-import "./App.css";
+import "./App.scss";
 import plusIcon from "./assets/plus-solid-full.svg";
 
 function App() {
@@ -23,7 +23,7 @@ function App() {
               </h2>
               <p>
                 Pick a spot, check the weather, build the menu and invite your
-                friends — all in one basket.
+                friends — all in one basket. &#128522;
               </p>
               <button id="plan-picnic-button">
                 <img
@@ -37,7 +37,8 @@ function App() {
           </div>
 
           <p className="no-picnics-message">
-            There are no planned picnics yet. Create a picnic and we will keep it here.
+            There are no planned picnics yet. Create a picnic and we will keep
+            it here.
           </p>
         </main>
       </div>
