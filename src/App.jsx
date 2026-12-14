@@ -1,46 +1,34 @@
+import { useState } from "react";
 import "./App.scss";
-import plusIcon from "./assets/plus-solid-full.svg";
+import CreatePicnic from "./pages/CreatePicnic/CreatePicnic.jsx";
+import HomePage from "./pages/HomePage/HomePage.jsx";
 
 function App() {
+  // State to track whether the user is creating a picnic or not
+  const [isCreatingPicnic, setIsCreatingPicnic] = useState(false);
+
   return (
     <div className="app">
       <div className="page-content">
         <header className="app-header">
-          <div className="basket-icon gingham" aria-label="Basket" role="img">
+          <div className="basket-icon gingham" aria-label="Basket" role="img"
+            // if button is clicked, show the CreatePicnic component, otherwise show the main content
+            onClick={() => setIsCreatingPicnic(false)}
+          >
             &#129530;
           </div>
           <div>
-            <h1>Basket</h1>
+            <h1 className="app-title">Basket</h1>
             <span>Picnic Planner</span>
           </div>
         </header>
 
-        <main>
-          <div className="gingham gingham-container">
-            <div className="plan-picnic-container">
-              <h2 id="plan-picnic-title">
-                &#129530; Let's plan a picnic! &#129530;
-              </h2>
-              <p>
-                Pick a spot, check the weather, build the menu and invite your
-                friends — all in one basket. &#128522;
-              </p>
-              <button id="plan-picnic-button">
-                <img
-                  className="button-icon button-icon-size"
-                  src={plusIcon}
-                  alt=""
-                />
-                Create a picnic
-              </button>
-            </div>
-          </div>
-
-          <p className="no-picnics-message">
-            There are no planned picnics yet. Create a picnic and we will keep
-            it here.
-          </p>
-        </main>
+        {/* if button is clicked, show the CreatePicnic component, otherwise show the home page */}
+        {isCreatingPicnic ? (
+          <CreatePicnic />
+        ) : (
+          <HomePage onCreatePicnic={() => setIsCreatingPicnic(true)} />
+        )}
       </div>
 
       <footer>
