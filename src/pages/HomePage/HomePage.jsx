@@ -4,14 +4,14 @@ import plusIcon from "../../assets/plus-solid-full.svg";
 function HomePage({ onCreatePicnic }) {
   return (
     <main>
-      <div className="gingham gingham-container">
+      <div className="gingham gingham-container gingham-container-padding">
         <div className="plan-picnic-container">
           <h2 className="plan-picnic-title">
-            &#129530; Let's plan a picnic! &#129530;
+            {"\u{1F9FA}"} Let's plan a picnic! {"\u{1F9FA}"}
           </h2>
           <p>
             Pick a spot, check the weather, build the menu and invite your
-            friends — all in one basket. &#128522;
+            friends — all in one basket. {"\u{1F60A}"}
           </p>
           <button className="plan-picnic-button" onClick={onCreatePicnic}>
             <img

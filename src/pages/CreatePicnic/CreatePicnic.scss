@@ -4,13 +4,17 @@
   margin: 1rem 0;
 }
 
+.create-picnic-container .gingham-container {
+  padding: 1rem;
+}
+
 .create-picnic-text {
   margin: 0;
-  font-size: 1.5rem;
+  font-size: 2rem;
   text-align: center;
 
   @include breakpoints.respond-up(md) {
-    font-size: 2rem;
+    font-size: 2.5rem;
   }
 }
 
@@ -22,14 +26,11 @@
 
   textarea {
     width: 100%;
-    max-width: 50rem;
-    min-height: 3rem;
     padding: 0.75rem 1rem;
     border: 1px solid var(--color-muted);
-    border-radius: 0.5rem;
+    border-radius: 10px;
     background-color: var(--color-surface);
     color: var(--color-text);
-    font: inherit;
     font-size: 1.25rem;
     font-family: "Fraunces", Georgia, serif;
     resize: none;
@@ -42,45 +43,97 @@
       outline-offset: 2px;
     }
   }
+}
 
-  .picnic-date-picker {
-    display: flex;
-    width: 14rem;
-    max-width: 100%;
-    min-height: 2.5rem;
-    align-items: center;
-    gap: 0.625rem;
-    padding: 0 0.75rem;
-    border: 1px solid var(--color-track);
-    border-radius: 9999px;
-    background-color: var(--color-background);
+.picnic-info-container {
+  width: 100%;
+  padding: 1.25rem;
+  border: 1px solid var(--color-track);
+  border-radius: 24px;
+  background-color: var(--color-surface);
 
-    &:focus-within {
+  @include breakpoints.respond-up(md) {
+    padding: 2rem;
+    border-radius: 40px;
+  }
+}
+
+.picnic-detail-fields {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.picnic-date-time-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+
+  @include breakpoints.respond-up(md) {
+    flex-direction: row;
+
+    .picnic-detail-field {
+      flex: 1 1 0;
+    }
+  }
+}
+
+.picnic-detail-field {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--color-track);
+  border-radius: 30px;
+  background-color: var(--color-background);
+
+  .picnic-detail-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex: 0 0 auto;
+  }
+
+  .picnic-detail-icon-button {
+    display: grid;
+    width: 1.125rem;
+    height: 1.125rem;
+    flex: 0 0 1.125rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    place-items: center;
+    cursor: pointer;
+
+    &:focus-visible {
       outline: 2px solid var(--color-accent);
-      outline-offset: 2px;
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+  }
+
+  input {
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-text);
+    font: inherit;
+
+    &::placeholder {
+      color: var(--color-muted);
     }
 
-    .picnic-date-icon {
-      flex: 0 0 auto;
-      color: var(--color-accent);
+    &:focus-visible {
+      outline: none;
     }
 
-    input {
-      width: 100%;
-      min-width: 0;
-      padding: 0;
-      border: 0;
-      background: transparent;
-      color: var(--color-text);
-      font: inherit;
-
-      &:focus-visible {
-        outline: none;
-      }
-
-      &::-webkit-calendar-picker-indicator {
-        cursor: pointer;
-      }
+    // prevents the default icons for date and time inputs from showing on chrome
+    &::-webkit-calendar-picker-indicator,
+    &::-webkit-time-picker-indicator {
+      display: none;
     }
   }
 }

@@ -9,20 +9,27 @@ function App() {
 
   return (
     <div className="app">
-      <div className="page-content">
-        <header className="app-header">
-          <div className="basket-icon gingham" aria-label="Basket" role="img"
+      <header className="app-header">
+        <div className="app-header-content">
+          <div
+            className="basket-icon gingham"
+            aria-label="Basket"
+            role="img"
             // if button is clicked, show the CreatePicnic component, otherwise show the main content
             onClick={() => setIsCreatingPicnic(false)}
           >
-            &#129530;
+            <span className="basket-icon-backdrop">
+              <span className="basket-icon-emoji">{"\u{1F9FA}"}</span>
+            </span>
           </div>
           <div>
             <h1 className="app-title">Basket</h1>
             <span>Picnic Planner</span>
           </div>
-        </header>
+        </div>
+      </header>
 
+      <div className="page-content">
         {/* if button is clicked, show the CreatePicnic component, otherwise show the home page */}
         {isCreatingPicnic ? (
           <CreatePicnic />
