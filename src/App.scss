@@ -7,16 +7,16 @@
 }
 
 .page-content {
-  width: calc(100% - 2rem);
+  width: calc(100% - 3rem);
   max-width: 72rem;
-  margin: 1rem auto;
+  margin: 1.5rem auto 6rem;
 
   @include breakpoints.respond-up(sm) {
-    width: calc(100% - 3rem);
+    width: calc(100% - 4rem);
   }
 
   @include breakpoints.respond-up(lg) {
-    width: calc(100% - 6rem);
+    width: calc(100% - 8rem);
   }
 }
 

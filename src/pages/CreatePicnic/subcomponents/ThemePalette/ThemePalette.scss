@@ -1,0 +1,110 @@
+@use "../../../../styles/breakpoints" as breakpoints;
+
+.theme-palette-container {
+  margin: 1.5rem 0 0;
+  padding: 1.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+  background-color: var(--color-surface);
+
+  @include breakpoints.respond-up(md) {
+    padding: 2rem;
+  }
+
+  h3 {
+    margin: 0 0 1rem;
+  }
+}
+
+.theme-option {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  border: 1.5px solid var(--color-track);
+  border-radius: 20px;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  text-align: left;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--theme-primary);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--theme-primary);
+    outline-offset: 2px;
+  }
+
+  &.theme-option-selected {
+    border: 2.5px solid var(--theme-primary);
+  }
+}
+
+.theme-options {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 1rem;
+
+  @include breakpoints.respond-up(sm) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include breakpoints.respond-up(md) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.theme-icon {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.theme-option-content {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.theme-option-description-container {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.theme-icon-check {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  background-color: var(--theme-primary);
+  mask: url("../../../../assets/circle-check-solid-full.svg") center / contain
+    no-repeat;
+}
+
+.theme-name {
+  padding-right: 2.25rem;
+  font-weight: 700;
+}
+
+.theme-description {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.theme-palette {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.color {
+  height: 0.625rem;
+  border: 1px solid var(--color-border);
+  border-radius: 25px;
+}
