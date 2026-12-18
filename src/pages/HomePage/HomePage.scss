@@ -51,22 +51,8 @@
 }
 
 .plan-picnic-button {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 0.5rem;
-  background-color: var(--color-accent);
-  border: none;
-  border-radius: 50px;
-  color: var(--color-surface);
-  padding: 1rem 1.5rem;
-  font-size: 1rem;
-  cursor: pointer;
   margin-top: 0.5rem;
-
-  &:hover {
-    filter: brightness(0.85);
-  }
+  padding: 1rem 1.5rem;
 }
 
 .no-picnics-message {

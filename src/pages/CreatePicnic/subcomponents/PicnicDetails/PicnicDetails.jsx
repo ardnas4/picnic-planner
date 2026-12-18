@@ -32,7 +32,6 @@ function PicnicDetails() {
         <div className="picnic-title-field">
           {/* We use textarea instead of input to allow for multi-line titles, and set rows={1} to make it look like a single-line input by default. */}
           <textarea
-            id="picnic-title"
             name="title"
             placeholder="Enter a picnic title"
             rows={1}
@@ -42,7 +41,7 @@ function PicnicDetails() {
 
         <div className="picnic-detail-fields">
           <div className="picnic-date-time-fields">
-            <div className="picnic-detail-field">
+            <div className="round-container">
               <input
                 // Ref to the date input
                 ref={dateInputRef}
@@ -66,7 +65,7 @@ function PicnicDetails() {
               </button>
             </div>
 
-            <div className="picnic-detail-field">
+            <div className="round-container">
               <input
                 // Ref to the time input
                 ref={timeInputRef}
@@ -91,7 +90,7 @@ function PicnicDetails() {
             </div>
           </div>
 
-          <div className="picnic-detail-field">
+          <div className="round-container">
             <input
               id="picnic-location"
               name="location"

@@ -28,7 +28,7 @@ export const themes = [
   {
     id: "beach",
     name: "Beach Day",
-    emoji: "\u{1F30A}",
+    emoji: "\uD83C\uDFD6\uFE0F",
     description: "Fresh, breezy, coastal.",
     colors: {
       primary: "#367887",

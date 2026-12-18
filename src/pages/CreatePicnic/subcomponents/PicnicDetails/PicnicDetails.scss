@@ -70,49 +70,8 @@
     flex-direction: row;
 
     // fill available width
-    .picnic-detail-field {
+    .round-container {
       flex: 1 1 0;
-    }
-  }
-}
-
-.picnic-detail-field {
-  display: flex;
-  min-width: 0;
-  align-items: center;
-  padding: 0.625rem 0.75rem;
-  border: 1px solid var(--color-track);
-  border-radius: 30px;
-  background-color: var(--color-background);
-
-  // when field is focused on, we show a border around the field
-  &:focus-within {
-    border-color: var(--color-accent);
-    outline: 2px solid var(--color-accent);
-    outline-offset: 2px;
-  }
-
-  input {
-    width: 100%;
-    min-width: 0;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    color: var(--color-text);
-    font: inherit;
-
-    &::placeholder {
-      color: var(--color-muted);
-    }
-
-    &:focus-visible {
-      outline: none;
-    }
-
-    // prevents the default icons for date and time inputs from showing on chrome
-    &::-webkit-calendar-picker-indicator,
-    &::-webkit-time-picker-indicator {
-      display: none;
     }
   }
 }

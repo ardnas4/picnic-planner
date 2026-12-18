@@ -1,14 +1,13 @@
-import "./ThemePalette.scss";
+import "./ThemeAndPalette.scss";
 import { useState } from "react";
 import { themes } from "../../../../constants/color-themes";
-import CircleCheckIcon from "../../../../assets/circle-check-solid-full.svg";
 
-function ThemePalette() {
+function ThemeAndPalette() {
   // tracks the selected theme id, defaulting to the first theme in the list of themes
   const [selectedThemeId, setSelectedThemeId] = useState(themes[0].id);
 
   return (
-    <div className="theme-palette-container">
+    <div className="section-container">
       <h3>{"\u{1F3A8}"} Theme & Palette</h3>
 
       {/* grid layout for the themes */}
@@ -84,4 +83,4 @@ function ThemePalette() {
   );
 }
 
-export default ThemePalette;
+export default ThemeAndPalette;

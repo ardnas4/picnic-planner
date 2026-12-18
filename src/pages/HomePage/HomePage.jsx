@@ -13,12 +13,11 @@ function HomePage({ onCreatePicnic }) {
             Pick a spot, check the weather, build the menu and invite your
             friends — all in one basket. {"\u{1F60A}"}
           </p>
-          <button className="plan-picnic-button" onClick={onCreatePicnic}>
-            <img
-              className="button-icon button-icon-size"
-              src={plusIcon}
-              alt=""
-            />
+          <button
+            className="plan-picnic-button round-button"
+            onClick={onCreatePicnic}
+          >
+            <img className="button-icon-size" src={plusIcon} alt="" />
             Create a picnic
           </button>
         </div>

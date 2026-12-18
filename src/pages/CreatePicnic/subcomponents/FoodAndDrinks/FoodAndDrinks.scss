@@ -1,0 +1,18 @@
+.add-item-container {
+  display: flex;
+  gap: 0.75rem;
+  flex-direction: row;
+
+  .round-container {
+    flex: 1;
+  }
+}
+
+.add-button {
+  padding: 1rem;
+  border-radius: 50%;
+}
+
+.added-item {
+  background-color: var(--color-surface);
+}

@@ -1,21 +1,5 @@
 @use "../../../../styles/breakpoints" as breakpoints;
 
-.theme-palette-container {
-  margin: 1.5rem 0 0;
-  padding: 1.25rem;
-  border: 1px solid var(--color-border);
-  border-radius: 24px;
-  background-color: var(--color-surface);
-
-  @include breakpoints.respond-up(md) {
-    padding: 2rem;
-  }
-
-  h3 {
-    margin: 0 0 1rem;
-  }
-}
-
 .theme-option {
   position: relative;
   display: flex;
@@ -104,7 +88,9 @@
 }
 
 .color {
-  height: 0.625rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  justify-self: center;
   border: 1px solid var(--color-border);
-  border-radius: 25px;
+  border-radius: 50%;
 }
