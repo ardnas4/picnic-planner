@@ -1,0 +1,54 @@
+.item-list {
+  .item-list-add-form {
+    display: flex;
+    flex-direction: row;
+    gap: 0.75rem;
+
+    .round-container {
+      flex: 1;
+    }
+  }
+
+  .item-list-add-button {
+    padding: 1rem;
+    border-radius: 50%;
+  }
+
+  .item-list-items {
+    display: block;
+    margin: 0.5rem;
+  }
+
+  .item-list-item {
+    display: list-item;
+    border: none;
+    background-color: var(--color-surface);
+
+    &:hover {
+      border: 1px solid var(--color-track);
+    }
+
+    &.round-container:focus-within {
+      outline: none;
+    }
+  }
+
+  .item-list-item-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    width: 100%;
+  }
+
+  .item-list-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .trash-can-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+}

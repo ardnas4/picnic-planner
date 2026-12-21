@@ -2,7 +2,6 @@
 
 .picnic-details-frame {
   width: 100%;
-  margin-top: 1.5rem;
   padding: 0.5rem;
   border-radius: 32px;
   background-color: var(--color-accent);
@@ -80,22 +79,4 @@
   width: 1.25rem;
   height: 1.25rem;
   flex: 0 0 auto;
-}
-
-.picnic-detail-icon-button {
-  display: grid;
-  width: 1.125rem;
-  height: 1.125rem;
-  flex: 0 0 1.125rem;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  place-items: center;
-  cursor: pointer;
-
-  &:focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 3px;
-    border-radius: 2px;
-  }
 }

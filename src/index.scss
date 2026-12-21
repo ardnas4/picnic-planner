@@ -11,14 +11,15 @@
   color-scheme: light;
 
   --color-background: #fcf6ea;
-  --color-border: #e5d5c3;
+  --color-border: #9b8c7a;
   --color-surface: #fffdf9;
   --color-text: #000000;
-  --color-muted: #81756d;
+  --color-muted: #7a6e65;
   --color-accent: #c44132;
   --color-accent-soft: #ffd1c8;
-  --color-track: #f3e7d5;
-  --shadow-button: 0 3px 6px rgba(80, 38, 22, 0.18);
+  --color-green: #19831e;
+  --color-track: #9b8c7a;
+  --shadow-button: 0 3px 6px srgba(80, 38, 22, 0.18);
   --font-sans: "DM Sans", system-ui, sans-serif;
 
   background-color: var(--color-background);
@@ -72,6 +73,8 @@ body {
   border: 1px solid var(--color-border);
   border-radius: 24px;
   background-color: var(--color-surface);
+  flex: 1 1 0;
+  margin: 0;
 
   @include breakpoints.respond-up(md) {
     padding: 2rem;
@@ -138,5 +141,23 @@ body {
 
   &:hover {
     filter: brightness(0.85);
+  }
+}
+
+.icon-button {
+  display: grid;
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: 0 0 1.25rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  place-items: center;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 2px;
   }
 }

@@ -1,5 +1,5 @@
 import "./HomePage.scss";
-import plusIcon from "../../assets/plus-solid-full.svg";
+import plusIcon from "@/assets/plus-solid-full.svg";
 
 function HomePage({ onCreatePicnic }) {
   return (

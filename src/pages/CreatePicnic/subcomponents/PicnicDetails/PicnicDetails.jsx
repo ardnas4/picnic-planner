@@ -1,8 +1,8 @@
 import "./PicnicDetails.scss";
 import { useRef } from "react";
-import CalendarIcon from "../../../../assets/calendar-regular-full.svg";
-import ClockIcon from "../../../../assets/clock-regular-full.svg";
-import LocationIcon from "../../../../assets/location-dot-solid-full.svg";
+import CalendarIcon from "@/assets/calendar-regular-full.svg";
+import ClockIcon from "@/assets/clock-regular-full.svg";
+import LocationIcon from "@/assets/location-dot-solid-full.svg";
 
 function PicnicDetails() {
   // useRef references the date and time inputs so that we can open the date and time pickers when clicked
@@ -26,7 +26,7 @@ function PicnicDetails() {
   }
 
   return (
-    <div className="gingham picnic-details-frame">
+    <section className="gingham picnic-details-frame">
       <div className="picnic-info-container">
         <h3>{"\u{1F4D2}"} Picnic Details</h3>
         <div className="picnic-title-field">
@@ -52,7 +52,7 @@ function PicnicDetails() {
               />
               <button
                 type="button"
-                className="picnic-detail-icon-button"
+                className="icon-button"
                 aria-label="Open date picker"
                 // Passes the current date input to openPicker so the picker can use its existing value
                 onClick={() => openPicker(dateInputRef.current)}
@@ -76,7 +76,7 @@ function PicnicDetails() {
               />
               <button
                 type="button"
-                className="picnic-detail-icon-button"
+                className="icon-button"
                 aria-label="Open time picker"
                 // Passes the current time input to openPicker so the picker can use its existing value
                 onClick={() => openPicker(timeInputRef.current)}
@@ -106,7 +106,7 @@ function PicnicDetails() {
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }
 

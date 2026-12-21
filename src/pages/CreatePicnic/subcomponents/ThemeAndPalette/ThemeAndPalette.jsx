@@ -3,11 +3,11 @@ import { useState } from "react";
 import { themes } from "../../../../constants/color-themes";
 
 function ThemeAndPalette() {
-  // tracks the selected theme id, defaulting to the first theme in the list of themes
-  const [selectedThemeId, setSelectedThemeId] = useState(themes[0].id);
+  // Defaults to the first theme in the list.
+  const [selectedTheme, setSelectedTheme] = useState(themes[0]);
 
   return (
-    <div className="section-container">
+    <section className="section-container theme-palette-section">
       <h3>{"\u{1F3A8}"} Theme & Palette</h3>
 
       {/* grid layout for the themes */}
@@ -15,7 +15,7 @@ function ThemeAndPalette() {
         {themes.map((theme) => {
           // for each theme, create
           // a clickable card
-          const isSelected = theme.id === selectedThemeId;
+          const isSelected = theme.id === selectedTheme.id;
 
           const primaryColor = theme.colors.primary;
           const backgroundColor = theme.colors.background;
@@ -42,20 +42,16 @@ function ThemeAndPalette() {
               }
               style={{ "--theme-primary": primaryColor }} // sets the variable --theme-primary for the css file to consume
               aria-pressed={isSelected} // indicates whether the button is currently selected
-              onClick={() => setSelectedThemeId(theme.id)}
+              onClick={() => setSelectedTheme(theme)}
             >
-              <div className="theme-option-content">
-                <div className="theme-icon" aria-hidden="true">
-                  {theme.emoji}
-                </div>
-
-                <div className="theme-option-description-container">
-                  <span className="theme-name">{theme.name}</span>
-                  <span className="theme-description">{theme.description}</span>
-                </div>
+              <div className="theme-icon" aria-hidden="true">
+                {theme.emoji}
               </div>
 
-              {/* only shows checkmark if isSelected is true. Thats what the && denotes */}
+              <div className="theme-option-description-container">
+                <span className="theme-name">{theme.name}</span>
+                <span className="theme-description">{theme.description}</span>
+              </div>
               {isSelected && (
                 <svg className="theme-icon-check" aria-hidden="true">
                   <use href="CircleCheckIcon" fill="currentColor" />
@@ -79,7 +75,12 @@ function ThemeAndPalette() {
           );
         })}
       </div>
-    </div>
+
+      <span aria-live="polite">
+        Selected option:{" "}
+        <span className="selected-theme">{selectedTheme.name}</span>
+      </span>
+    </section>
   );
 }
 

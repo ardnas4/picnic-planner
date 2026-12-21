@@ -1,10 +1,12 @@
 @use "../../../../styles/breakpoints" as breakpoints;
 
 .theme-option {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  display: grid;
+  grid-template-areas:
+    "icon description check"
+    "palette palette palette";
+  grid-template-columns: 2rem minmax(0, 1fr) 1.5rem;
+  grid-template-rows: minmax(4rem, 1fr) auto;
   gap: 0.75rem;
   padding: 1rem 1.25rem;
   border: 1.5px solid var(--color-track);
@@ -32,47 +34,42 @@
   display: grid;
   grid-template-columns: repeat(1, minmax(0, 1fr));
   gap: 1rem;
+  margin-bottom: 1rem;
 
-  @include breakpoints.respond-up(sm) {
+  @include breakpoints.respond-up(md) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  @include breakpoints.respond-up(md) {
+  @include breakpoints.respond-up(xl) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
 .theme-icon {
+  grid-area: icon;
+  align-self: center;
   font-size: 1.5rem;
   line-height: 1;
 }
 
-.theme-option-content {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
 .theme-option-description-container {
-  display: flex;
+  display: grid;
+  grid-area: description;
   min-width: 0;
-  flex-direction: column;
   gap: 0.25rem;
 }
 
 .theme-icon-check {
-  position: absolute;
-  top: 0.75rem;
-  right: 0.75rem;
+  grid-area: check;
   width: 1.5rem;
   height: 1.5rem;
+  justify-self: end;
+  align-self: start;
   background-color: var(--theme-primary);
-  mask: url("../../../../assets/circle-check-solid-full.svg") center / contain
-    no-repeat;
+  mask: url("@/assets/circle-check-solid-full.svg") center / contain no-repeat;
 }
 
 .theme-name {
-  padding-right: 2.25rem;
   font-weight: 700;
 }
 
@@ -83,6 +80,7 @@
 
 .theme-palette {
   display: grid;
+  grid-area: palette;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 0.5rem;
 }
@@ -93,4 +91,8 @@
   justify-self: center;
   border: 1px solid var(--color-border);
   border-radius: 50%;
+}
+
+.selected-theme {
+  font-weight: 700;
 }
