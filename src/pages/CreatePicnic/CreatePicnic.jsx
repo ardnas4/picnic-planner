@@ -10,6 +10,7 @@ function CreatePicnic() {
   return (
     <main className="create-picnic-container">
       <h2 className="create-picnic-text">Create Picnic</h2>
+      
       <PicnicDetails />
 
       <div className="theme-activities-layout">
