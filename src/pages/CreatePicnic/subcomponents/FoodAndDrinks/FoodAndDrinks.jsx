@@ -1,15 +1,13 @@
 import ItemList from "@/shared/ItemList/ItemList";
-import React from "react";
 
-function FoodAndDrinks() {
-  const defaultList = ["Sandwiches", "Fresh fruit", "Lemonade"];
-
+function FoodAndDrinks({ items, onItemsChange }) {
   return (
     <ItemList
       title="Food & Drinks"
       hintText="Add a food or drink"
       titleIcon={"\u{1F96A}"}
-      initialItems={defaultList}
+      items={items}
+      onItemsChange={onItemsChange}
     />
   );
 }

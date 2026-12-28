@@ -4,7 +4,18 @@ import CalendarIcon from "@/assets/calendar-regular-full.svg";
 import ClockIcon from "@/assets/clock-regular-full.svg";
 import LocationIcon from "@/assets/location-dot-solid-full.svg";
 
-function PicnicDetails() {
+// title, date, time, location, are input props from parent component CreatePicnic
+// the other methods are what we call in this child component to update the inputs
+function PicnicDetails({
+  title,
+  date,
+  time,
+  location,
+  onTitleChange,
+  onDateChange,
+  onTimeChange,
+  onLocationChange,
+}) {
   // useRef references the date and time inputs so that we can open the date and time pickers when clicked
   const dateInputRef = useRef(null);
   const timeInputRef = useRef(null);
@@ -30,12 +41,20 @@ function PicnicDetails() {
       <div className="picnic-info-container">
         <h3>{"\u{1F4D2}"} Picnic Details</h3>
         <div className="picnic-title-field">
-          {/* We use textarea instead of input to allow for multi-line titles, and set rows={1} to make it look like a single-line input by default. */}
-          <textarea
+          <label className="picnic-title-label" htmlFor="picnic-title">
+            Picnic title{" "}
+            <span className="required-indicator" aria-hidden="true">
+              *
+            </span>
+          </label>
+          <input
+            id="picnic-title"
             name="title"
+            type="text"
             placeholder="Enter a picnic title"
-            rows={1}
-            aria-label="Picnic title"
+            required={true}
+            value={title}
+            onChange={(event) => onTitleChange(event.target.value)}
           />
         </div>
 
@@ -49,6 +68,8 @@ function PicnicDetails() {
                 name="date"
                 type="date"
                 aria-label="Picnic date"
+                value={date}
+                onChange={(event) => onDateChange(event.target.value)}
               />
               <button
                 type="button"
@@ -73,6 +94,8 @@ function PicnicDetails() {
                 name="time"
                 type="time"
                 aria-label="Picnic time"
+                value={time}
+                onChange={(event) => onTimeChange(event.target.value)}
               />
               <button
                 type="button"
@@ -97,6 +120,8 @@ function PicnicDetails() {
               type="text"
               placeholder="City or park, e.g. Paris"
               aria-label="Picnic location"
+              value={location}
+              onChange={(event) => onLocationChange(event.target.value)}
             />
             <img
               src={LocationIcon}

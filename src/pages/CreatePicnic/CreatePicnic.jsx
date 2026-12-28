@@ -29,11 +29,11 @@ function CreatePicnic() {
   );
 
   // using initial values based on initialPicnic
-  const [title, setTitle] = useState(() => initialPicnic?.title ?? null);
-  const [date, setDate] = useState(() => initialPicnic?.date ?? null);
-  const [time, setTime] = useState(() => initialPicnic?.time ?? null);
+  const [title, setTitle] = useState(() => initialPicnic?.title ?? "");
+  const [date, setDate] = useState(() => initialPicnic?.date ?? "");
+  const [time, setTime] = useState(() => initialPicnic?.time ?? "");
   const [location, setLocation] = useState(
-    () => initialPicnic?.location ?? null,
+    () => initialPicnic?.location ?? "",
   );
   const [theme, setTheme] = useState(
     () => initialPicnic?.theme ?? themes[0].id, // default theme
@@ -65,8 +65,9 @@ function CreatePicnic() {
   function save(event) {
     event.preventDefault();
 
+    const trimmedTitle = title.trim();
     const picnic = {
-      title: title.trim(),
+      title: trimmedTitle,
       date,
       time,
       location: location.trim(),
