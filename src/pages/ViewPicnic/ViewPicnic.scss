@@ -1,0 +1,140 @@
+@use '../../styles/breakpoints' as breakpoints;
+
+.picnic-details-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 15px;
+  background-color: var(--color-track);
+  color: var(--color-surface);
+
+  @include breakpoints.respond-up(sm) {
+    flex-direction: row;
+  }
+}
+
+.summary-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.picnic-overview-grid,
+.picnic-summary-list-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+.picnic-activities p {
+  margin: 0;
+}
+
+.picnic-theme-name {
+  margin: 0;
+}
+
+.picnic-theme-description {
+  margin: 0.15rem 0 0;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.picnic-theme-colors {
+  display: flex;
+  gap: 0.35rem;
+  margin: 0.35rem 0 0;
+}
+
+.picnic-theme-color-item {
+  height: 1.1rem;
+  flex: 0 0 1.1rem;
+}
+
+.picnic-theme-color {
+  display: block;
+  height: 100%;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+}
+
+.picnic-summary-list ul {
+  margin: 0;
+  padding-left: 1.5rem;
+}
+
+.picnic-summary-empty {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+
+.picnic-summary-guest-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.picnic-summary-guest-tags li {
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background-color: #eeeeee;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.picnic-summary-guest-count {
+  margin-top: 1rem;
+  color: var(--color-muted);
+  font-size: 0.8rem;
+}
+
+.picnic-edit-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.picnic-edit-button {
+  padding: 1rem 1.5rem;
+}
+
+.picnic-edit-icon {
+  width: 1rem;
+  height: 1rem;
+  filter: brightness(0) invert(1);
+}
+
+@include breakpoints.respond-up(sm) {
+  .picnic-overview-grid,
+  .picnic-summary-list-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.picnic-title-container {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.picnic-title-container h2 {
+  margin: 0;
+  text-align: center;
+  font-size: 2rem;
+}
+
+.picnic-icon-size {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  font-size: 2rem;
+}

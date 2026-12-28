@@ -1,27 +1,19 @@
-import { useState } from "react";
+import { Link, Navigate, Route, Routes } from "react-router-dom";
 import "./App.scss";
 import CreatePicnic from "./pages/CreatePicnic/CreatePicnic.jsx";
+import ViewPicnic from "./pages/ViewPicnic/ViewPicnic.jsx";
 import HomePage from "./pages/HomePage/HomePage.jsx";
 
 function App() {
-  // State to track whether the user is creating a picnic or not
-  const [isCreatingPicnic, setIsCreatingPicnic] = useState(false);
-
   return (
     <div className="app">
       <header className="app-header">
         <div className="app-header-content">
-          <div
-            className="basket-icon gingham"
-            aria-label="Basket"
-            role="img"
-            // if button is clicked, show the CreatePicnic component, otherwise show the main content
-            onClick={() => setIsCreatingPicnic(false)}
-          >
+          <Link to="/" className="basket-icon gingham" aria-label="Basket">
             <span className="basket-icon-backdrop">
               <span className="basket-icon-emoji">{"\u{1F9FA}"}</span>
             </span>
-          </div>
+          </Link>
           <div>
             <h1 className="app-title">Basket</h1>
             <span>Picnic Planner</span>
@@ -29,13 +21,19 @@ function App() {
         </div>
       </header>
 
+      {/* routers to all pages */}
+      {/* the page content varies based on the url and component you're trying to display */}
       <div className="page-content">
-        {/* if button is clicked, show the CreatePicnic component, otherwise show the home page */}
-        {isCreatingPicnic ? (
-          <CreatePicnic />
-        ) : (
-          <HomePage onCreatePicnic={() => setIsCreatingPicnic(true)} />
-        )}
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/picnic/create" element={<CreatePicnic />} />
+          <Route path="/picnic/:uuid/" element={<ViewPicnic />} />
+          <Route path="/picnic/:uuid/edit" element={<CreatePicnic />} />
+
+          {/* wildcard route. If you try to navigate to a non-existing route, we replace the path as "/"
+          aka the HomePage */}
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
       </div>
 
       <footer>

@@ -56,7 +56,8 @@
   border-radius: 50%;
   font-size: 1.75rem;
   line-height: 1;
-  box-shadow: var(--shadow-button);
+  box-shadow: var(--shadow);
+  text-decoration: none;
 
   &:hover {
     cursor: pointer;
