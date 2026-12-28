@@ -1,4 +1,4 @@
-@use '../../styles/breakpoints' as breakpoints;
+@use "../../styles/breakpoints" as breakpoints;
 
 .picnic-details-container {
   display: flex;
@@ -69,7 +69,6 @@
   margin: 0;
   color: var(--color-muted);
 }
-
 
 .picnic-summary-guest-tags {
   display: flex;

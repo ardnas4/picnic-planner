@@ -5,7 +5,7 @@
   padding: 0.5rem;
   border-radius: 32px;
   background-color: var(--color-accent);
-  box-shadow: var(--shadow-button);
+  box-shadow: var(--shadow);
 
   @include breakpoints.respond-up(md) {
     border-radius: 48px;
@@ -18,6 +18,16 @@
   flex-direction: column;
   gap: 0.5rem;
 
+  .picnic-title-label {
+    font-size: 0.875rem;
+  }
+
+  .required-indicator {
+    color: var(--color-accent);
+    font-weight: 700;
+  }
+
+  input,
   textarea {
     width: 100%;
     padding: 0.75rem 1rem;

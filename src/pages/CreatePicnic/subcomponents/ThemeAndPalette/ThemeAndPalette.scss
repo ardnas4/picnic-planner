@@ -96,3 +96,23 @@
 .selected-theme {
   font-weight: 700;
 }
+
+.theme-palette-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+
+  h3 {
+    margin: 0;
+  }
+}
+
+.theme-palette-toggle {
+  display: flex;
+  gap: 1rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}

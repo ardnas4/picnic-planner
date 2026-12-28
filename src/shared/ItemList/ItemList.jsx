@@ -8,31 +8,33 @@ function ItemList({
   title,
   hintText,
   titleIcon,
-  initialItems = [],
+  items,
+  onItemsChange,
   itemIcon,
   addButtonIcon = plusIcon,
 }) {
   const [inputValue, setInputValue] = useState("");
-  const [addedItems, setAddedItems] = useState(initialItems);
 
-  function onAddItem(event) {
-    // Stops the browser from reloading or navigating on form submission.
-    event.preventDefault();
-
+  function addItem() {
     const item = inputValue.trim();
     if (item === "") {
       return;
     }
 
-    setAddedItems((items) => [...items, item]);
+    onItemsChange([...items, item]);
     setInputValue("");
+  }
+
+  function handleInputKeyDown(event) {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      addItem();
+    }
   }
 
   function onDeleteItem(indexToDelete) {
     // Delete by index so duplicate item names do not remove each other.
-    setAddedItems((items) =>
-      items.filter((_, index) => index !== indexToDelete),
-    );
+    onItemsChange(items.filter((_, index) => index !== indexToDelete));
   }
 
   return (
@@ -42,31 +44,32 @@ function ItemList({
       </h3>
 
       <div className="item-list-content">
-        {/* The form lets the submit button trigger the add-item handler. */}
-        <form className="item-list-add-form" onSubmit={onAddItem}>
+        <div className="item-list-add-controls">
           <div className="round-container">
             <input
-              name="title"
+              name="item"
               placeholder={hintText}
               aria-label={hintText}
               value={inputValue}
               onChange={(event) => setInputValue(event.target.value)}
+              onKeyDown={handleInputKeyDown}
             />
           </div>
           <button
-            type="submit"
+            type="button"
             className="item-list-add-button round-button"
             aria-label={`Add to ${title}`}
+            onClick={addItem}
           >
             <img className="button-icon-size" src={addButtonIcon} alt="" />
           </button>
-        </form>
+        </div>
 
-        {addedItems.length > 0 && (
+        {items.length > 0 && (
           <ul
             className={`item-list-items${itemIcon ? " item-list-items-with-icon" : ""}`}
           >
-            {addedItems.map((item, index) => (
+            {items.map((item, index) => (
               <li
                 key={`${item}-${index}`}
                 className="round-container item-list-item"

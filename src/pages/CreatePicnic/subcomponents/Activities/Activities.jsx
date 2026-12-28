@@ -1,15 +1,13 @@
 import "./Activities.scss";
-import { useState } from "react";
 import { activityOptions } from "../../../../constants/activities";
 
-function Activities() {
-  const [selectedActivities, setSelectedActivities] = useState([]);
-
+function Activities({ selectedActivities, onActivitiesChange }) {
   function toggleActivity(activityId) {
-    setSelectedActivities((selected) =>
-      selected.includes(activityId)
-        ? selected.filter((id) => id !== activityId)
-        : [...selected, activityId],
+    // spits output to the parent. Hey I changed! here's my new value
+    onActivitiesChange(
+      selectedActivities.includes(activityId)
+        ? selectedActivities.filter((id) => id !== activityId)
+        : [...selectedActivities, activityId],
     );
   }
 
@@ -19,9 +17,7 @@ function Activities() {
 
   return (
     <section className="section-container activities-section">
-      <h3>
-        <span aria-hidden="true">{"\u{1FA81}"} Activities</span>
-      </h3>
+      <h3>{"\u{1FA81}"} Activities</h3>
 
       <div className="activity-options">
         {activityOptions.map((option) => {
