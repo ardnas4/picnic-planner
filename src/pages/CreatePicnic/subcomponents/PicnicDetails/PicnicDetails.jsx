@@ -3,6 +3,15 @@ import { useRef } from "react";
 import CalendarIcon from "@/assets/calendar-regular-full.svg";
 import ClockIcon from "@/assets/clock-regular-full.svg";
 import LocationIcon from "@/assets/location-dot-solid-full.svg";
+import Banner from "@/shared/Banner/Banner";
+
+function getTodayDateString() {
+  const today = new Date();
+  const month = String(today.getMonth() + 1).padStart(2, "0");
+  const day = String(today.getDate()).padStart(2, "0");
+
+  return `${today.getFullYear()}-${month}-${day}`;
+}
 
 // title, date, time, location, are input props from parent component CreatePicnic
 // the other methods are what we call in this child component to update the inputs
@@ -16,6 +25,10 @@ function PicnicDetails({
   onTimeChange,
   onLocationChange,
 }) {
+  const todayDate = getTodayDateString();
+  const dateError =
+    date && date < todayDate ? "Picnic date cannot be in the past." : "";
+
   // useRef references the date and time inputs so that we can open the date and time pickers when clicked
   const dateInputRef = useRef(null);
   const timeInputRef = useRef(null);
@@ -40,6 +53,7 @@ function PicnicDetails({
     <section className="gingham picnic-details-frame">
       <div className="picnic-info-container">
         <h3>{"\u{1F4D2}"} Picnic Details</h3>
+        {dateError && <Banner type="error" message={dateError} />}
         <div className="picnic-title-field">
           <label className="picnic-title-label" htmlFor="picnic-title">
             Picnic title{" "}
@@ -70,6 +84,8 @@ function PicnicDetails({
                 name="date"
                 type="date"
                 aria-label="Picnic date"
+                // doesn't make sense to use a day passed the current!
+                min={todayDate}
                 value={date}
                 onChange={(event) => onDateChange(event.target.value)}
               />
