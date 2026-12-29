@@ -7,7 +7,7 @@
   gap: 1rem;
   padding: 0.75rem 1rem;
   border-radius: 15px;
-  background-color: var(--color-track);
+  background-color: var(--color-accent);
   color: var(--color-surface);
 
   @include breakpoints.respond-up(sm) {
@@ -67,7 +67,6 @@
 
 .picnic-summary-empty {
   margin: 0;
-  color: var(--color-muted);
 }
 
 .picnic-summary-guest-tags {
@@ -96,6 +95,7 @@
 .picnic-edit-actions {
   display: flex;
   justify-content: flex-end;
+  gap: 1rem;
 }
 
 .picnic-edit-button {
@@ -136,4 +136,9 @@
   width: 2rem;
   height: 2rem;
   font-size: 2rem;
+}
+
+.dashboard-redirect {
+  color: black;
+  text-decoration: none;
 }

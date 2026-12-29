@@ -1,19 +1,22 @@
 import { useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import "./ViewPicnic.scss";
 import pencilIcon from "@/assets/pencil-solid-full.svg";
+import trashcanIcon from "@/assets/trash-can-solid-full.svg";
 import { getPicnics, PicnicStorageError } from "@/services/picnicStorage";
 import { activityOptions } from "@/constants/activities";
 import { themes } from "@/constants/color-themes";
 import { formatPicnicDate, formatPicnicTime } from "@/utils/DateUtils";
+import DeletePicnicModal from "@/shared/DeletePicnicModal/DeletePicnicModal";
 
 function ViewPicnic() {
   const { uuid } = useParams();
+  const navigate = useNavigate();
+  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [{ picnic, storageError }] = useState(() => {
     try {
-      const picnic = getPicnics().find(
-        (savedPicnic) => savedPicnic.id === uuid,
-      );
+      const picnic =
+        getPicnics().find((savedPicnic) => savedPicnic.id === uuid) ?? null;
       return {
         picnic,
         storageError: picnic ? "" : "Picnic cannot be found.",
@@ -28,7 +31,14 @@ function ViewPicnic() {
   });
 
   if (storageError) {
-    return <p role="alert">{storageError}</p>;
+    return (
+      <main>
+        <p role="alert">{storageError}</p>
+        <Link className="dashboard-redirect" to="/">
+          Back to dashboard
+        </Link>
+      </main>
+    );
   }
 
   const theme =
@@ -43,14 +53,10 @@ function ViewPicnic() {
   return (
     <main>
       <Link to="/">
-        <span className="">&#8592; Back to dashboard</span>
+        <span className="dashboard-redirect">&#8592; Back to dashboard</span>
       </Link>
       <div className="picnic-title-container">
-        <span
-          className="picnic-icon-size"
-          role="img"
-          aria-label={`${theme.name} icon`}
-        >
+        <span className="picnic-icon-size" aria-label={`${theme.name} icon`}>
           {theme.emoji}
         </span>
         <h2 id={`picnic-title-${picnic.id}`}>{picnic.title} Summary</h2>
@@ -78,17 +84,14 @@ function ViewPicnic() {
             <p className="picnic-theme-name">{theme.name}</p>
             <p className="picnic-theme-description">{theme.description}</p>
             <div
-              role="list"
               className="picnic-theme-colors"
               aria-label={`${theme.name} color palette`}
             >
               {Object.entries(theme.colors).map(([name, color]) => (
                 <div
                   key={name}
-                  role="listitem"
                   className="picnic-theme-color-item"
                   title={`${name}: ${color}`}
-                  aria-label={`${name}: ${color}`}
                 >
                   <span
                     className="picnic-theme-color"
@@ -161,8 +164,17 @@ function ViewPicnic() {
         </section>
 
         <div className="picnic-edit-actions">
+          <button
+            type="button"
+            className="round-button cancel-button"
+            onClick={() => setIsDeleteModalOpen(true)}
+          >
+            Delete
+            <img className="picnic-edit-icon" src={trashcanIcon} alt="" />
+          </button>
+
           <Link
-            to={`/picnic/${picnic.id}/edit`}
+            to={`/picnic/${uuid}/edit`}
             className="round-button save-button picnic-edit-button"
           >
             Edit Picnic
@@ -170,6 +182,14 @@ function ViewPicnic() {
           </Link>
         </div>
       </div>
+
+      {isDeleteModalOpen && (
+        <DeletePicnicModal
+          picnic={picnic}
+          onClose={() => setIsDeleteModalOpen(false)}
+          onDeleted={() => navigate("/")}
+        />
+      )}
     </main>
   );
 }

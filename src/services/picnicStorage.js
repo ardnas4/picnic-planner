@@ -77,3 +77,20 @@ export function updatePicnic(id, picnic) {
 
   return updatedPicnic;
 }
+
+export function deletePicnic(id) {
+  const picnics = getPicnics();
+  const remainingPicnics = picnics.filter((picnic) => picnic.id !== id);
+
+  if (remainingPicnics.length === picnics.length) {
+    throw new PicnicStorageError("Picnic cannot be found.");
+  }
+
+  try {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(remainingPicnics));
+  } catch {
+    throw new PicnicStorageError(
+      "Could not delete the picnic in this browser.",
+    );
+  }
+}

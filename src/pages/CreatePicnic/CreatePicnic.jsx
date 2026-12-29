@@ -9,6 +9,7 @@ import GuestList from "./subcomponents/GuestList/GuestList";
 import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
 import {
   getPicnics,
+  PicnicStorageError,
   savePicnic,
   updatePicnic,
 } from "@/services/picnicStorage";
@@ -17,53 +18,84 @@ import { themes } from "@/constants/color-themes";
 function CreatePicnic() {
   const navigate = useNavigate();
   const { uuid } = useParams(); // pulls uuid param from router
-  const isEditing = Boolean(uuid);  // using primitive true or false (Boolean) because either you're editing or creating
-  
+  const isEditing = Boolean(uuid); // using primitive true or false (Boolean) because either you're editing or creating
+
   // initialPicnic gets defined first, and the rest of the consts
   // after it take its value to help determine the starting values
   // used in the dom, which is rendered in the "return"
-  const [initialPicnic] = useState(() =>
-    uuid == null
-      ? null
-      : (getPicnics().find((picnic) => picnic.id === uuid) ?? null),
-  );
+  const [picnicLoadResult] = useState(() => {
+    if (uuid == null) {
+      return { picnic: null, error: "" };
+    }
+
+    try {
+      return {
+        picnic: getPicnics().find((picnic) => picnic.id === uuid) ?? null,
+        error: "",
+      };
+    } catch (error) {
+      if (!(error instanceof PicnicStorageError)) {
+        throw error;
+      }
+
+      return { picnic: null, error: error.message };
+    }
+  });
+  const initialPicnic = picnicLoadResult.picnic;
 
   // using initial values based on initialPicnic
   const [title, setTitle] = useState(() => initialPicnic?.title ?? "");
   const [date, setDate] = useState(() => initialPicnic?.date ?? "");
   const [time, setTime] = useState(() => initialPicnic?.time ?? "");
-  const [location, setLocation] = useState(
-    () => initialPicnic?.location ?? "",
-  );
+  const [location, setLocation] = useState(() => initialPicnic?.location ?? "");
   const [theme, setTheme] = useState(
     () => initialPicnic?.theme ?? themes[0].id, // default theme
   );
   const [activities, setActivities] = useState(
     () => initialPicnic?.activities ?? [],
   );
-  const [consumables, setConsumables] = useState(() =>
-    initialPicnic
-      ? (initialPicnic.consumables ?? [])
-      : ["Sandwiches", "Fresh fruit", "Lemonade"],  // default starter items
+  const [consumables, setConsumables] = useState(
+    () =>
+      initialPicnic
+        ? (initialPicnic.consumables ?? [])
+        : ["Sandwiches", "Fresh fruit", "Lemonade"], // default starter items
   );
-  const [packingItems, setPackingItems] = useState(() =>
-    initialPicnic
-      ? (initialPicnic.packingItems ?? [])
-      : ["Picnic blanket", "Plates & cups", "Napkins", "Sunscreen", "Trash bags"],  // default starter items
+  const [packingItems, setPackingItems] = useState(
+    () =>
+      initialPicnic
+        ? (initialPicnic.packingItems ?? [])
+        : [
+            "Picnic blanket",
+            "Plates & cups",
+            "Napkins",
+            "Sunscreen",
+            "Trash bags",
+          ], // default starter items
   );
   const [guestNames, setGuestNames] = useState(
     () => initialPicnic?.guestNames ?? [],
   );
+  const [saveError, setSaveError] = useState("");
 
   // the reason why this has to be the last condition checked is because
   // useState hooks aren't allowed to be conditional, so checking this earlier
   // would affect all of the other useStates above this line
+  if (picnicLoadResult.error) {
+    return (
+      <main>
+        <p role="alert">{picnicLoadResult.error}</p>
+        <Link to="/">Back to dashboard</Link>
+      </main>
+    );
+  }
+
   if (uuid != null && initialPicnic == null) {
     return <Navigate to="/" replace />;
   }
 
   function save(event) {
     event.preventDefault();
+    setSaveError("");
 
     const trimmedTitle = title.trim();
     const picnic = {
@@ -78,14 +110,27 @@ function CreatePicnic() {
       guestNames,
     };
 
+    try {
+      if (uuid != null) {
+        updatePicnic(uuid, picnic);
+      } else {
+        savePicnic(picnic);
+      }
+    } catch (error) {
+      if (!(error instanceof PicnicStorageError)) {
+        throw error;
+      }
+
+      setSaveError(error.message);
+      return;
+    }
+
     if (uuid != null) {
-      updatePicnic(uuid, picnic);
       navigate(`/picnic/${uuid}`);
     } else {
-      savePicnic(picnic);
       navigate("/", {
-      state: { picnicSaved: true, picnicTitle: trimmedTitle },
-    });
+        state: { picnicSaved: true, picnicTitle: trimmedTitle },
+      });
     }
   }
 
@@ -95,9 +140,10 @@ function CreatePicnic() {
         <h2 className="create-picnic-text">
           {isEditing ? "Edit Picnic" : "Create Picnic"}
         </h2>
+        {saveError && <p role="alert">{saveError}</p>}
 
         <PicnicDetails
-          // inputs 
+          // inputs
           title={title}
           date={date}
           time={time}
@@ -140,7 +186,6 @@ function CreatePicnic() {
             className="round-button save-button"
             // because the title is a useState hook, the input updates the state and
             // the update triggers the refresh
-            disabled={title == null || title === ""}  
           >
             {isEditing ? "Save Changes" : "Save Picnic"}
           </button>
