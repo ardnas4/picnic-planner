@@ -60,32 +60,6 @@
   margin: 2rem 0;
 }
 
-.successful-save-banner {
-  background-color: var(--color-green);
-  box-shadow: 0 6px 12px rgba(80, 38, 22, 0.3);
-  color: var(--color-surface);
-  margin-bottom: 2rem;
-  justify-content: space-between;
-
-  &:focus-within {
-    outline: none;
-  }
-}
-
-.banner-x-button {
-  display: flex;
-  justify-content: center;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-
-  &:hover {
-    cursor: pointer;
-  }
-}
-
 .planned-picnics-header {
   margin: 3rem 0 1rem 0;
 }

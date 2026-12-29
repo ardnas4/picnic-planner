@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import "./HomePage.scss";
 import plusIcon from "@/assets/plus-solid-full.svg";
-import xIcon from "@/assets/x-solid-full.svg";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { getPicnics, PicnicStorageError } from "@/services/picnicStorage";
+import Banner from "@/shared/Banner/Banner";
 import DeletePicnicModal from "@/shared/DeletePicnicModal/DeletePicnicModal";
 import { themes } from "@/constants/color-themes";
 import { formatPicnicDate, formatPicnicTime } from "@/utils/DateUtils";
@@ -54,26 +54,16 @@ function HomePage() {
   return (
     <main>
       {showSaveBanner && (
-        <div className="successful-save-banner round-container">
-          <span>
-            {savedPicnicTitle ? (
-              <>
-                <span className="bolded-text">{savedPicnicTitle}</span> was
-                successfully saved.
-              </>
-            ) : (
-              "Your picnic has successfully saved."
-            )}
-          </span>
-          <button
-            type="button"
-            className="banner-x-button"
-            aria-label="Dismiss save confirmation"
-            onClick={() => setShowSaveBanner(false)}
-          >
-            <img className="button-icon-size" src={xIcon} alt="" />
-          </button>
-        </div>
+        <Banner
+          type="success"
+          picnicTitle={savedPicnicTitle}
+          message={
+            savedPicnicTitle
+              ? "was successfully saved."
+              : "Your picnic has successfully saved."
+          }
+          onDismiss={() => setShowSaveBanner(false)}
+        />
       )}
       <section className="gingham gingham-container gingham-container-padding">
         <div className="plan-picnic-container">
@@ -94,7 +84,7 @@ function HomePage() {
       <section>
         <h3 className="planned-picnics-header">Planned Picnics</h3>
         {picnicLoadError ? (
-          <p role="alert">{picnicLoadError}</p>
+          <Banner type="error" message={picnicLoadError} />
         ) : picnics.length > 0 ? (
           <div className="picnics-container">
             {picnics.map((picnic) => {

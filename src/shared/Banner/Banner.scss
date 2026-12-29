@@ -1,0 +1,32 @@
+.feedback-banner {
+  justify-content: space-between;
+  margin-bottom: 2rem;
+  box-shadow: 0 6px 12px rgba(80, 38, 22, 0.3);
+  color: var(--color-surface);
+
+  &:focus-within {
+    outline: none;
+  }
+}
+
+.feedback-banner-success {
+  background-color: var(--color-green);
+}
+
+.feedback-banner-error {
+  background-color: var(--color-accent);
+}
+
+.feedback-banner-dismiss {
+  display: flex;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+
+  &:hover {
+    cursor: pointer;
+  }
+}

@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import "./ViewPicnic.scss";
 import pencilIcon from "@/assets/pencil-solid-full.svg";
 import trashcanIcon from "@/assets/trash-can-solid-full.svg";
@@ -7,12 +7,20 @@ import { getPicnics, PicnicStorageError } from "@/services/picnicStorage";
 import { activityOptions } from "@/constants/activities";
 import { themes } from "@/constants/color-themes";
 import { formatPicnicDate, formatPicnicTime } from "@/utils/DateUtils";
+import Banner from "@/shared/Banner/Banner";
 import DeletePicnicModal from "@/shared/DeletePicnicModal/DeletePicnicModal";
 
 function ViewPicnic() {
   const { uuid } = useParams();
   const navigate = useNavigate();
+  const location = useLocation();
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
+  const [showUpdateBanner, setShowUpdateBanner] = useState(
+    () => location.state?.picnicUpdated === true,
+  );
+  const [updatedPicnicTitle] = useState(
+    () => location.state?.picnicTitle ?? "",
+  );
   const [{ picnic, storageError }] = useState(() => {
     try {
       const picnic =
@@ -30,10 +38,16 @@ function ViewPicnic() {
     }
   });
 
+  useEffect(() => {
+    if (location.state?.picnicUpdated) {
+      navigate(location.pathname, { replace: true, state: null });
+    }
+  }, [location.pathname, location.state, navigate]);
+
   if (storageError) {
     return (
       <main>
-        <p role="alert">{storageError}</p>
+        <Banner type="error" message={storageError} />
         <Link className="dashboard-redirect" to="/">
           Back to dashboard
         </Link>
@@ -52,6 +66,14 @@ function ViewPicnic() {
 
   return (
     <main>
+      {showUpdateBanner && (
+        <Banner
+          type="success"
+          picnicTitle={updatedPicnicTitle}
+          message="was successfully updated."
+          onDismiss={() => setShowUpdateBanner(false)}
+        />
+      )}
       <Link to="/">
         <span className="dashboard-redirect">&#8592; Back to dashboard</span>
       </Link>

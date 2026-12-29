@@ -16,11 +16,6 @@ function ThemeAndPalette({ selectedThemeId, isEditing, onThemeChange }) {
         <button
           type="button"
           className="theme-palette-toggle"
-          aria-label={
-            expandThemes
-              ? "Collapse theme and palette options"
-              : "Expand theme and palette options"
-          }
           aria-expanded={expandThemes}
           aria-controls={expandThemes ? "theme-options" : undefined}
           onClick={() => setExpandThemes((expanded) => !expanded)}

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import "./DeletePicnicModal.scss";
 import { deletePicnic, PicnicStorageError } from "@/services/picnicStorage";
+import Banner from "@/shared/Banner/Banner";
 
 function DeletePicnicModal({ picnic, onClose, onDeleted }) {
   const dialogRef = useRef(null);
@@ -53,11 +54,7 @@ function DeletePicnicModal({ picnic, onClose, onDeleted }) {
         Are you sure you want to delete{" "}
         <span className="bolded-text">{picnic?.title}</span>?
       </p>
-      {error && (
-        <p className="delete-confirmation-error" role="alert">
-          {error}
-        </p>
-      )}
+      {error && <Banner type="error" message={error} />}
       <div className="delete-confirmation-actions">
         <button
           type="button"

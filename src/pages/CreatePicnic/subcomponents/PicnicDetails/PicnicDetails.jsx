@@ -53,7 +53,7 @@ function PicnicDetails({
             type="text"
             placeholder="Enter a picnic title"
             required={true}
-            pattern=".*\\S.*"
+            pattern=".*\S.*"
             title="Enter at least one non-whitespace character."
             value={title}
             onChange={(event) => onTitleChange(event.target.value)}

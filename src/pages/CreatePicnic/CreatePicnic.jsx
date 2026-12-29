@@ -13,6 +13,7 @@ import {
   savePicnic,
   updatePicnic,
 } from "@/services/picnicStorage";
+import Banner from "@/shared/Banner/Banner";
 import { themes } from "@/constants/color-themes";
 
 function CreatePicnic() {
@@ -83,7 +84,7 @@ function CreatePicnic() {
   if (picnicLoadResult.error) {
     return (
       <main>
-        <p role="alert">{picnicLoadResult.error}</p>
+        <Banner type="error" message={picnicLoadResult.error} />
         <Link to="/">Back to dashboard</Link>
       </main>
     );
@@ -126,7 +127,9 @@ function CreatePicnic() {
     }
 
     if (uuid != null) {
-      navigate(`/picnic/${uuid}`);
+      navigate(`/picnic/${uuid}`, {
+        state: { picnicUpdated: true, picnicTitle: trimmedTitle },
+      });
     } else {
       navigate("/", {
         state: { picnicSaved: true, picnicTitle: trimmedTitle },
@@ -140,7 +143,7 @@ function CreatePicnic() {
         <h2 className="create-picnic-text">
           {isEditing ? "Edit Picnic" : "Create Picnic"}
         </h2>
-        {saveError && <p role="alert">{saveError}</p>}
+        {saveError && <Banner type="error" message={saveError} />}
 
         <PicnicDetails
           // inputs
